@@ -1,0 +1,17 @@
+{
+  "name": "math-mcp-server",
+  "version": "1.0.0",
+  "description": "An MCP server providing mathematical operations (addition and subtraction)",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --inspect index.js"
+  },
+  "keywords": ["mcp", "math", "addition", "subtraction"],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^0.4.0"
+  }
+}
