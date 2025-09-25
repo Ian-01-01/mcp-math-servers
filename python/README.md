@@ -100,14 +100,74 @@ Subtracts the second number from the first number.
 ```
 **Result:** "10.0 - 4.0 = 6.0"
 
+### create_csv
+Creates a CSV file with random data.
+
+**Parameters:**
+- `filename` (string): Name of the CSV file to create (e.g., 'data.csv')
+- `rows` (number, optional): Number of rows to generate (default: 100)
+- `columns` (array, optional): Column names for the CSV (default: ["id", "name", "age", "score", "category"])
+
+**Example:**
+```json
+{
+  "name": "create_csv",
+  "arguments": {
+    "filename": "sample.csv",
+    "rows": 50,
+    "columns": ["id", "name", "age", "score", "category"]
+  }
+}
+```
+**Result:** "✅ Created CSV file 'sample.csv' with 50 rows and 5 columns: id, name, age, score, category"
+
+### read_csv
+Reads and displays CSV file data.
+
+**Parameters:**
+- `filename` (string): Name of the CSV file to read
+- `limit` (number, optional): Maximum number of rows to display (default: 10)
+
+**Example:**
+```json
+{
+  "name": "read_csv",
+  "arguments": {
+    "filename": "sample.csv",
+    "limit": 5
+  }
+}
+```
+**Result:** Formatted table showing the first 5 rows of the CSV file
+
+### csv_stats
+Gets statistics about a CSV file.
+
+**Parameters:**
+- `filename` (string): Name of the CSV file to analyze
+
+**Example:**
+```json
+{
+  "name": "csv_stats",
+  "arguments": {
+    "filename": "sample.csv"
+  }
+}
+```
+**Result:** Statistics including row count, column count, and data analysis for numeric columns
+
 ## File Structure
 
 ```
 math-mcp-server-python/
-├── server.py          # Main MCP server implementation
+├── server.py          # Main MCP server implementation  
 ├── calc.py            # Command-line calculator
+├── csv_tool.py        # Command-line CSV tool
 ├── test_client.py     # Automated test client
+├── test_csv.py        # CSV functionality test client
 ├── requirements.txt   # Dependencies (none needed!)
+├── *.csv              # Generated CSV files
 └── README.md          # This file
 ```
 
@@ -119,8 +179,15 @@ python calc.py add 123 456        # → 123.0 + 456.0 = 579.0
 python calc.py add -10 5          # → -10.0 + 5.0 = -5.0  
 python calc.py subtract 1000 999  # → 1000.0 - 999.0 = 1.0
 
+# CSV operations
+python3 csv_tool.py create data.csv 100          # Create CSV with 100 rows
+python3 csv_tool.py create employees.csv 50 id name department salary  # Custom columns
+python3 csv_tool.py read data.csv 5              # Read first 5 rows
+python3 csv_tool.py stats data.csv               # Get statistics
+
 # Run tests
-python test_client.py             # → Runs all automated tests
+python test_client.py             # → Runs math operation tests
+python test_csv.py               # → Runs CSV functionality tests
 ```
 
 ## Integration with Claude Desktop
